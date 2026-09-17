@@ -23,6 +23,7 @@ export function useEventWebSocket() {
   const [eventState, setEventState] = useState<EventState | null>(null);
   const [connected, setConnected] = useState(false);
   const [lastTeamUpdate, setLastTeamUpdate] = useState(0);
+  const [eliminatedPlayers, setEliminatedPlayers] = useState<string[]>([]);
 
   const ws = useRef<WebSocket | null>(null);
   const reconnectTimeout = useRef<NodeJS.Timeout | null>(null);
@@ -72,6 +73,7 @@ export function useEventWebSocket() {
               setCurrentGameId(msg.data.currentGameId ?? null);
               if (msg.data.currentGameTeamScores) setCurrentGameTeamScores(msg.data.currentGameTeamScores);
               if (msg.data.currentGamePlayerScores) setCurrentGamePlayerScores(msg.data.currentGamePlayerScores);
+              if (msg.data.eliminatedPlayers) setEliminatedPlayers(msg.data.eliminatedPlayers);
               break;
             case "TEAM_UPDATE":
               if (msg.data.teams) setTeams(msg.data.teams);
@@ -110,6 +112,6 @@ export function useEventWebSocket() {
     teamScores, playerScores,
     perGameTeamScores, perGamePlayerScores,
     currentGameId, currentGameTeamScores, currentGamePlayerScores,
-    teams, connected, eventState, lastTeamUpdate,
+    teams, connected, eventState, lastTeamUpdate, eliminatedPlayers,
   };
 }

@@ -75,6 +75,8 @@ export async function GET(request: NextRequest) {
     const nameByUuid = await resolveUsernames(allUuids);
 
     // Transform playerScores map → frontend Individual[]
+    const eliminatedPlayers = scoresJson.eliminatedPlayers || [];
+
     const individuals = allUuids
       .map((uuid) => {
         const username = nameByUuid[uuid] ?? uuid.substring(0, 8);
@@ -85,6 +87,7 @@ export async function GET(request: NextRequest) {
           score: resolvedScores[uuid] ?? 0,
           uuid, // passed to frontend for WS score matching
           team: teamByUuid[uuid] ?? null,
+          isEliminated: eliminatedPlayers.includes(uuid) || eliminatedPlayers.includes(username),
         };
       })
       .sort((a, b) => b.score - a.score)

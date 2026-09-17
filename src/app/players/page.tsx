@@ -8,6 +8,8 @@ import { useEventWebSocket } from "@/hooks/useEventWebSocket";
 interface Player {
     name: string;
     avatar: string;
+    uuid?: string; // Add uuid for matching eliminated players
+    isEliminated?: boolean;
 }
 
 interface Team {
@@ -25,6 +27,7 @@ interface Individual {
     score: number;
     avatar: string;
     uuid?: string; // present when loaded from API — used for WS score matching
+    isEliminated?: boolean;
 }
 
 interface Game {
@@ -216,6 +219,7 @@ const generateSampleData = (): Record<string, GameData> => {
                 players.push({
                     name: getRandomMinecraftUsername(),
                     avatar: getRandomMinecraftUsername(),
+                    isEliminated: Math.random() > 0.7, // Randomly eliminate some players
                 });
             }
 
@@ -241,6 +245,7 @@ const generateSampleData = (): Record<string, GameData> => {
                 name: "Axolotl",
                 score: 0,
                 avatar: getRandomMinecraftUsername(),
+                isEliminated: Math.random() > 0.7,
             });
         } // Sort individuals by score
 
@@ -293,12 +298,14 @@ interface MinecraftHeadProps {
     username: string;
     size?: number;
     className?: string;
+    isEliminated?: boolean;
 }
 
 const MinecraftHead: React.FC<MinecraftHeadProps> = ({
     username,
     size = 32,
     className = "",
+    isEliminated = false,
 }) => {
     const [error, setError] = useState(false);
 
@@ -313,7 +320,7 @@ const MinecraftHead: React.FC<MinecraftHeadProps> = ({
                     alt={`${username}'s Minecraft head`}
                     width={size}
                     height={size}
-                    className="rounded-sm pixelated"
+                    className={`rounded-sm pixelated ${isEliminated ? 'grayscale opacity-60' : ''}`}
                     style={{ imageRendering: "pixelated" }}
                     onError={() => setError(true)}
                     unoptimized
@@ -324,6 +331,20 @@ const MinecraftHead: React.FC<MinecraftHeadProps> = ({
                     style={{ width: size, height: size }}
                 >
                     {username[0]?.toUpperCase() || "?"}
+                </div>
+            )}
+            
+            {isEliminated && (
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                    <Image
+                        src="/skull_icon.png"
+                        alt="Eliminated"
+                        width={Math.floor(size * 0.8)}
+                        height={Math.floor(size * 0.8)}
+                        className="pixelated drop-shadow-md opacity-90"
+                        style={{ imageRendering: "pixelated" }}
+                        unoptimized
+                    />
                 </div>
             )}
         </div>
@@ -367,9 +388,9 @@ const TeamRow: React.FC<TeamRowProps> = ({ team, gameId }) => (
                     {team.players.slice(0, 5).map((player, idx) => (
                         <div
                             key={`${gameId}-${team.name}-player-${idx}`}
-                            className="border-2 border-gray-500 rounded-sm overflow-hidden"
+                            className={`border-2 rounded-sm overflow-hidden ${player.isEliminated ? 'border-red-900/80' : 'border-gray-500'}`}
                         >
-                            <MinecraftHead username={player.avatar} size={32} />
+                            <MinecraftHead username={player.avatar} size={32} isEliminated={player.isEliminated} />
                         </div>
                     ))}
                 </div>
@@ -400,9 +421,9 @@ const TeamRow: React.FC<TeamRowProps> = ({ team, gameId }) => (
                     {team.players.slice(0, 5).map((player, idx) => (
                         <div
                             key={`${gameId}-${team.name}-player-${idx}`}
-                            className="border border-gray-500 rounded-sm overflow-hidden"
+                            className={`border rounded-sm overflow-hidden ${player.isEliminated ? 'border-red-900/80' : 'border-gray-500'}`}
                         >
-                            <MinecraftHead username={player.avatar} size={32} />
+                            <MinecraftHead username={player.avatar} size={32} isEliminated={player.isEliminated} />
                         </div>
                     ))}
                 </div>
@@ -444,10 +465,10 @@ const IndividualRow: React.FC<IndividualRowProps> = ({ player }) => (
                     >
                         {player.rank}
                     </div>
-                    <div className="border-2 border-gray-500 rounded-sm overflow-hidden flex-shrink-0">
-                        <MinecraftHead username={player.avatar} size={36} />
+                    <div className={`border-2 rounded-sm overflow-hidden flex-shrink-0 ${player.isEliminated ? 'border-red-900/80' : 'border-gray-500'}`}>
+                        <MinecraftHead username={player.avatar} size={36} isEliminated={player.isEliminated} />
                     </div>
-                    <span className="text-white text-base font-semibold group-hover:text-yellow-200 transition-colors truncate">
+                    <span className={`text-base font-semibold group-hover:text-yellow-200 transition-colors truncate ${player.isEliminated ? 'text-gray-400 line-through decoration-red-500/50' : 'text-white'}`}>
                         {player.name}
                     </span>
                 </div>
@@ -475,10 +496,10 @@ const IndividualRow: React.FC<IndividualRowProps> = ({ player }) => (
                 >
                     {player.rank}
                 </div>
-                <div className="border-2 border-gray-500 rounded-sm overflow-hidden">
-                    <MinecraftHead username={player.avatar} size={40} />
+                <div className={`border-2 rounded-sm overflow-hidden ${player.isEliminated ? 'border-red-900/80' : 'border-gray-500'}`}>
+                    <MinecraftHead username={player.avatar} size={40} isEliminated={player.isEliminated} />
                 </div>
-                <span className="text-white text-base font-semibold group-hover:text-yellow-200 transition-colors">
+                <span className={`text-base font-semibold group-hover:text-yellow-200 transition-colors ${player.isEliminated ? 'text-gray-400 line-through decoration-red-500/50' : 'text-white'}`}>
                     {player.name}
                 </span>
             </div>
@@ -951,7 +972,7 @@ const GameLeaderboards: React.FC = () => {
         currentGameId: wsCurrentGameId,
         currentGameTeamScores: wsCurrentGameTeamScores,
         currentGamePlayerScores: wsCurrentGamePlayerScores,
-        connected: wsConnected, lastTeamUpdate,
+        connected: wsConnected, lastTeamUpdate, eliminatedPlayers: wsEliminatedPlayers,
     } = useEventWebSocket();
 
     // Fetch leaderboard data for specific game (with loading spinner — used on mount/game switch)
@@ -1032,30 +1053,40 @@ const GameLeaderboards: React.FC = () => {
             if (!prev) return prev;
 
             // Teams: match by name with and without "Team " prefix
-            const updatedTeams = gameTeamScores
-                ? prev.teams.map((team) => {
-                    const key = team.name.replace(/^Team\s+/i, "");
-                    const wsScore = gameTeamScores[key] ?? gameTeamScores[team.name];
-                    return wsScore !== undefined ? { ...team, score: wsScore } : team;
-                })
-                : [...prev.teams];
+            const updatedTeams = prev.teams.map((team) => {
+                const key = team.name.replace(/^Team\s+/i, "");
+                const wsScore = gameTeamScores ? (gameTeamScores[key] ?? gameTeamScores[team.name]) : undefined;
+                
+                // Also update eliminated players within the team
+                const updatedPlayers = team.players.map(p => ({
+                    ...p,
+                    isEliminated: wsEliminatedPlayers ? (wsEliminatedPlayers.includes(p.uuid || '') || wsEliminatedPlayers.includes(p.name)) : p.isEliminated
+                }));
+
+                return { 
+                    ...team, 
+                    score: wsScore !== undefined ? wsScore : team.score,
+                    players: updatedPlayers
+                };
+            });
             updatedTeams.sort((a, b) => b.score - a.score);
             updatedTeams.forEach((t, i) => { t.rank = i + 1; });
 
             // Individuals: match by UUID (WS keys are UUIDs)
-            const updatedIndividuals = gamePlayerScores
-                ? prev.individuals.map((player) => {
-                    const wsScore = (player.uuid ? gamePlayerScores[player.uuid] : undefined)
-                        ?? gamePlayerScores[player.name];
-                    return wsScore !== undefined ? { ...player, score: wsScore } : player;
-                })
-                : [...prev.individuals];
+            const updatedIndividuals = prev.individuals.map((player) => {
+                const wsScore = gamePlayerScores ? ((player.uuid ? gamePlayerScores[player.uuid] : undefined) ?? gamePlayerScores[player.name]) : undefined;
+                return {
+                    ...player,
+                    score: wsScore !== undefined ? wsScore : player.score,
+                    isEliminated: wsEliminatedPlayers ? (wsEliminatedPlayers.includes(player.uuid || '') || wsEliminatedPlayers.includes(player.name)) : player.isEliminated
+                };
+            });
             updatedIndividuals.sort((a, b) => b.score - a.score);
             updatedIndividuals.forEach((p, i) => { p.rank = i + 1; });
 
             return { teams: updatedTeams, individuals: updatedIndividuals };
         });
-    }, [wsTeamScores, wsPlayerScores, wsCurrentGameId, wsCurrentGameTeamScores, wsCurrentGamePlayerScores, perGameTeamScores, perGamePlayerScores, selectedGame.id]);
+    }, [wsTeamScores, wsPlayerScores, wsCurrentGameId, wsCurrentGameTeamScores, wsCurrentGamePlayerScores, perGameTeamScores, perGamePlayerScores, selectedGame.id, wsEliminatedPlayers]);
 
     const handleGameSelect = (game: Game): void => {
         if (game.id !== selectedGame.id) {

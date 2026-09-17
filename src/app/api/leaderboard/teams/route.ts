@@ -73,6 +73,8 @@ export async function GET(request: NextRequest) {
       playerCount: number;
     }
 
+    const eliminatedPlayers = scoresJson?.eliminatedPlayers || [];
+
     const teams = (teamsJson.teams as ProxyTeam[])
       .map((t: ProxyTeam) => {
         const roster = rosterByTeam[t.name] ?? [];
@@ -86,10 +88,15 @@ export async function GET(request: NextRequest) {
           score,
           color: t.color ?? "#666666",
           icon: getTeamIcon(t.name),
-          players: roster.map((uuid: string) => ({
-            name: nameByUuid[uuid] ?? uuid.substring(0, 8),
-            avatar: nameByUuid[uuid] ?? uuid,
-          })),
+          players: roster.map((uuid: string) => {
+            const resolvedName = nameByUuid[uuid] ?? uuid.substring(0, 8);
+            return {
+              name: resolvedName,
+              avatar: nameByUuid[uuid] ?? uuid,
+              uuid, // Include UUID for frontend matching
+              isEliminated: eliminatedPlayers.includes(uuid) || eliminatedPlayers.includes(resolvedName),
+            };
+          }),
         };
       })
       .sort((a: { score: number }, b: { score: number }) => b.score - a.score)
