@@ -76,6 +76,8 @@ export default function Events() {
             slug: "super-soakers",
             title: "Super Soakers",
             image: "/games/Super_Soakers.svg",
+            logo: "/gamelogos/SuperSoakers.png",
+            bg: "linear-gradient(160deg, #E67E22, #6b2f05)",
         },
         // {
         //   slug: "cloud-riders",
@@ -86,38 +88,50 @@ export default function Events() {
             slug: "flight-school",
             title: "Flight School",
             image: "/games/Flight_School.svg",
+            logo: "/gamelogos/FlightSchool.png",
+            bg: "linear-gradient(160deg, #E94B3C, #5a1410)",
         },
         {
             slug: "haunted-hull",
             title: "Haunted Hull",
             image: "/games/Haunted_Hull.svg",
+            logo: "/gamelogos/HauntedHull.png",
+            bg: "linear-gradient(160deg, #F39C12, #5a3a05)",
         },
         {
             slug: "oxygen-heist",
             title: "Oxygen Heist",
             image: "/games/Oxygen_Heist.svg",
+            logo: "/gamelogos/OxygenHeist.png",
+            bg: "linear-gradient(160deg, #9B59B6, #2f1442)",
         },
         {
             slug: "nemesis-rising",
             title: "Nemesis Rising",
             image: "/games/Nemesis_Rising.svg",
+            logo: "/gamelogos/NemesisRising.png",
+            bg: "linear-gradient(160deg, #F1C40F, #5a4605)",
         },
         {
             slug: "sea-raceway",
             title: "Sea Raceway",
             image: "/games/Sea_Raceway.svg",
+            logo: "/gamelogos/SeaRaceway.png",
+            bg: "linear-gradient(160deg, #1ABC9C, #07463b)",
         },
         {
             slug: "deep-divers",
             title: "Deep Divers",
             image: "/games/Deep_Divers.svg",
+            logo: "/gamelogos/DeepDivers.png",
+            bg: "linear-gradient(160deg, #2980B9, #0c2f4a)",
         },
         {
             slug: "multiverse",
             title: "Multiverse",
             image: "/placeholder.svg",
             logo: "/gamelogos/Multiverse.png",
-            bg: "linear-gradient(160deg, #1b1340, #3b1d6e)",
+            bg: "linear-gradient(160deg, #6a3fd0, #1b1340)",
         },
         // {
         //   slug: "hunted",
@@ -129,12 +143,13 @@ export default function Events() {
             title: "Delivery Of Doom",
             image: "/placeholder.svg",
             logo: "/gamelogos/DeliveryOfDoom.png",
-            bg: "linear-gradient(160deg, #3a1a10, #7a3512)",
+            bg: "linear-gradient(160deg, #b8581e, #3a1a10)",
         },
         {
             slug: "redacted",
             title: " [REDACTED]",
             image: "/placeholder.svg",
+            bg: "linear-gradient(160deg, #4b4f5c, #15171c)",
         },
     ];
 
@@ -402,9 +417,9 @@ export default function Events() {
                         }`}
                       >
 
-                        {game.logo ? (
-<div className="absolute inset-0 flex items-center justify-center p-4" style={{ background: game.bg }}>
-<Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" unoptimized={true} />
+                        {game.bg ? (
+<div className="absolute inset-0 flex items-center justify-center p-5" style={{ background: game.bg }}>
+{game.logo && <Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" unoptimized={true} />}
 </div>
 ) : (
 <Image
@@ -519,9 +534,9 @@ export default function Events() {
                                             className={`bg-blue overflow-hidden relative aspect-[9/16] rounded-xl w-full `}
                                         >
                                             {/* Background Image using Next.js Image */}
-                                            {game.logo ? (
-<div className="absolute inset-0 flex items-center justify-center p-4" style={{ background: game.bg }}>
-<Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" unoptimized={true} />
+                                            {game.bg ? (
+<div className="absolute inset-0 flex items-center justify-center p-5" style={{ background: game.bg }}>
+{game.logo && <Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" unoptimized={true} />}
 </div>
 ) : (
 <Image
