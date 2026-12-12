@@ -12,14 +12,6 @@ const games = [
     scoring: [{ label: "Teams earn points for eliminations and survival" }],
   },
   {
-    slug: "cloud-riders",
-    title: "Cloud Riders",
-    description:
-      "Teams spawn into the sky on floating clouds and fight to be the last team standing. Players collect gear from chests scattered across sky islands and eliminate enemy players in a fast-paced, one-life battle.Touching the ground removes your cloud until you're airborne again. The world border shrinks over time, forcing players into closer combat.",
-    image: "/landscape/8.svg",
-    scoring: [{ label: "Teams earn points for eliminations and survival" }],
-  },
-  {
     slug: "flight-school",
     title: "Flight School",
     description:
