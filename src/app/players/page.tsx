@@ -276,7 +276,7 @@ const GameIcon: React.FC<GameIconProps> = ({ game, isSelected, onClick }) => {
             className={`${isOverall
                 ? "w-20 h-20 sm:w-22 sm:h-22 md:w-24 md:h-24 lg:w-24 lg:h-24 ml-6 lg:ml-8"
                 : "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-20 lg:h-20"
-            } flex-shrink-0 rounded-xl flex items-center justify-center transition-all duration-200 lg:transform lg:hover:scale-110 focus:outline-none p-1`}
+            } flex-shrink-0 rounded-xl flex items-center justify-center transition-all duration-200 lg:transform lg:hover:scale-110 focus:outline-none p-0.5`}
             style={{
                 backgroundColor: isSelected ? `${game.color}40` : `${game.color}20`,
             }}
