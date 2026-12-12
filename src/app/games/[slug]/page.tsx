@@ -139,15 +139,19 @@ const games = [
       },
     ],
   },
-  {
-    slug: "redacted",
-    title: " [REDACTED]",
-    description:
-      "This game only appears under extremely rare circumstances. If you see it, you're witnessing something very few ever have. Its rules, mechanics, and even its name... are classified.",
-    image: "/landscape/Redacted.png",
-    scoring: [],
-  },
 ];
+
+const LOGOS: Record<string, string> = {
+  "super-soakers": "/gamelogos/SuperSoakers.png",
+  "flight-school": "/gamelogos/FlightSchool.png",
+  "haunted-hull": "/gamelogos/HauntedHull.png",
+  "oxygen-heist": "/gamelogos/OxygenHeist.png",
+  "nemesis-rising": "/gamelogos/NemesisRising.png",
+  "sea-raceway": "/gamelogos/SeaRaceway.png",
+  "deep-divers": "/gamelogos/DeepDivers.png",
+  "multiverse": "/gamelogos/Multiverse.png",
+  "delivery-of-doom": "/gamelogos/DeliveryOfDoom.png",
+};
 
 export async function generateStaticParams() {
   return games.map((game) => ({ slug: game.slug }));
@@ -179,16 +183,19 @@ export default async function GamePage({
       {/* Page Title */}
       <h1 className="text-6xl font-bold mb-8 text-gray-900">{game.title}</h1>
 
-      {/* Game Banner Image */}
-      <div className="mb-8">
-        <Image
-          src={game.image}
-          alt={game.title}
-          width={1200}
-          height={400}
-          className="w-full h-auto rounded-lg object-cover"
-        />
-      </div>
+      {/* Game logo */}
+      {LOGOS[game.slug] && (
+        <div className="mb-8 flex justify-start">
+          <Image
+            src={LOGOS[game.slug]}
+            alt={game.title}
+            width={512}
+            height={512}
+            className="w-56 sm:w-64 md:w-72 h-auto object-contain"
+            unoptimized={true}
+          />
+        </div>
+      )}
 
       {/* Game Description */}
       <div className="mb-8">
