@@ -145,12 +145,6 @@ export default function Events() {
             logo: "/gamelogos/DeliveryOfDoom.png",
             bg: "linear-gradient(160deg, #b8581e, #3a1a10)",
         },
-        {
-            slug: "redacted",
-            title: " [REDACTED]",
-            image: "/placeholder.svg",
-            bg: "linear-gradient(160deg, #4b4f5c, #15171c)",
-        },
     ];
 
     return (
@@ -419,7 +413,7 @@ export default function Events() {
 
                         {game.bg ? (
 <div className="absolute inset-0 flex items-center justify-center p-5" style={{ background: game.bg }}>
-{game.logo && <Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" unoptimized={true} />}
+{game.logo && <Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" style={game.slug === "flight-school" ? { transform: "scale(1.4)" } : undefined} unoptimized={true} />}
 </div>
 ) : (
 <Image
@@ -536,7 +530,7 @@ export default function Events() {
                                             {/* Background Image using Next.js Image */}
                                             {game.bg ? (
 <div className="absolute inset-0 flex items-center justify-center p-5" style={{ background: game.bg }}>
-{game.logo && <Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" unoptimized={true} />}
+{game.logo && <Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" style={game.slug === "flight-school" ? { transform: "scale(1.4)" } : undefined} unoptimized={true} />}
 </div>
 ) : (
 <Image
