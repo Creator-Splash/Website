@@ -268,6 +268,8 @@ interface GameIconProps {
     onClick: (game: Game) => void;
 }
 
+const BIG_ICONS = new Set(["oxygenheist", "nemesisrising"]);
+
 const GameIcon: React.FC<GameIconProps> = ({ game, isSelected, onClick }) => {
     const isOverall = game.id === "overall";
     return (
@@ -289,6 +291,7 @@ const GameIcon: React.FC<GameIconProps> = ({ game, isSelected, onClick }) => {
                 width={isOverall ? 120 : 86}
                 height={isOverall ? 120 : 86}
                 className="w-full h-full object-contain"
+                style={BIG_ICONS.has(game.id) ? { transform: "scale(1.15)" } : undefined}
             />
         </button>
     );
@@ -541,7 +544,7 @@ interface ErrorStateProps {
 const ErrorState: React.FC<ErrorStateProps> = ({ error, onRetry }) => (
     <div className="text-center py-8">
         <div className="bg-red-500/20 border border-red-500/50 rounded-xl p-6 max-w-md mx-auto">
-            <p className="text-red-300 text-lg">⚠️ {error}</p>
+            <p className="text-red-300 text-lg">{error}</p>
             <button
                 onClick={onRetry}
                 className="mt-4 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors"
@@ -656,7 +659,7 @@ const FlightSchoolAnimation = () => (
                     repeatType: "loop",
                 }}
             >
-                ᯓ✈︎
+                <span className="block w-3 h-3 rounded-full bg-white/40" />
             </motion.div>
         ))}
     </div>
@@ -719,7 +722,7 @@ const SuperSoakersAnimation = () => (
                     ease: "easeOut",
                 }}
             >
-                💧
+                <span className="block w-3 h-3 rounded-full bg-white/40" />
             </motion.div>
         ))}
     </div>
@@ -750,7 +753,7 @@ const MultiverseAnimation = () => (
                     ease: "easeInOut",
                 }}
             >
-                ✨
+                <span className="block w-3 h-3 rounded-full bg-white/40" />
             </motion.div>
         ))}
     </div>
@@ -780,7 +783,7 @@ const UnknownAnimation = () => (
                     repeatType: "mirror",
                 }}
             >
-                ❓
+                <span className="block w-3 h-3 rounded-full bg-white/40" />
             </motion.div>
         ))}
     </div>
@@ -808,7 +811,7 @@ const CloudRidersAnimation = () => (
                     repeat: Infinity,
                 }}
             >
-                ☁️
+                <span className="block w-3 h-3 rounded-full bg-white/40" />
             </motion.div>
         ))}
     </div>
@@ -871,7 +874,7 @@ const NemesisRisingAnimation = () => (
                     ease: "easeOut",
                 }}
             >
-                🔥
+                <span className="block w-3 h-3 rounded-full bg-white/40" />
             </motion.div>
         ))}
     </div>
@@ -898,7 +901,7 @@ const GhostAnimation = () => (
                 animate="visible"
                 custom={i} // Pass the index to the 'visible' variant
             >
-                👻
+                <span className="block w-3 h-3 rounded-full bg-white/40" />
             </motion.div>
         ))}
     </div>

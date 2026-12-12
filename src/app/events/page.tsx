@@ -116,6 +116,8 @@ export default function Events() {
             slug: "multiverse",
             title: "Multiverse",
             image: "/placeholder.svg",
+            logo: "/gamelogos/Multiverse.png",
+            bg: "linear-gradient(160deg, #1b1340, #3b1d6e)",
         },
         // {
         //   slug: "hunted",
@@ -126,6 +128,8 @@ export default function Events() {
             slug: "delivery-of-doom",
             title: "Delivery Of Doom",
             image: "/placeholder.svg",
+            logo: "/gamelogos/DeliveryOfDoom.png",
+            bg: "linear-gradient(160deg, #3a1a10, #7a3512)",
         },
         {
             slug: "redacted",
@@ -398,7 +402,12 @@ export default function Events() {
                         }`}
                       >
 
-                        <Image
+                        {game.logo ? (
+<div className="absolute inset-0 flex items-center justify-center p-4" style={{ background: game.bg }}>
+<Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" unoptimized={true} />
+</div>
+) : (
+<Image
                           src={game.image || "/iamge.svg"}
                           alt=""
                           fill
@@ -406,6 +415,7 @@ export default function Events() {
                           sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
                           unoptimized={true}
                         />
+)}
                       </Card>
 
 
@@ -509,7 +519,12 @@ export default function Events() {
                                             className={`bg-blue overflow-hidden relative aspect-[9/16] rounded-xl w-full `}
                                         >
                                             {/* Background Image using Next.js Image */}
-                                            <Image
+                                            {game.logo ? (
+<div className="absolute inset-0 flex items-center justify-center p-4" style={{ background: game.bg }}>
+<Image src={game.logo} alt="" width={256} height={256} className="w-full h-auto object-contain" unoptimized={true} />
+</div>
+) : (
+<Image
                                                 src={game.image || "/iamge.svg"}
                                                 alt=""
                                                 fill
@@ -517,6 +532,7 @@ export default function Events() {
                                                 sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, (max-width: 1280px) 20vw, 16vw"
                                                 unoptimized={true}
                                             />
+)}
                                         </Card>
 
                                         {/* Game title outside the card */}
