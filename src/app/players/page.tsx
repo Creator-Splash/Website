@@ -83,14 +83,14 @@ const GAMES: Game[] = [
     {
         id: "oxygenheist",
         name: "Oxygen Heist",
-        icon: "/gamelogos/placeholder.svg",
+        icon: "/gamelogos/OxygenHeist.png",
         color: "#9B59B6",
         tableName: "oxygenheist_leaderboard",
     },
     {
         id: "nemesisrising",
         name: "Nemesis Rising",
-        icon: "/gamelogos/placeholder.svg",
+        icon: "/gamelogos/NemesisRising.png",
         color: "#F1C40F",
         tableName: "nemesisrising_leaderboard",
     },
@@ -104,14 +104,14 @@ const GAMES: Game[] = [
     {
         id: "deepdivers",
         name: "Deep Divers",
-        icon: "/gamelogos/placeholder.svg",
+        icon: "/gamelogos/DeepDivers.png",
         color: "#2980B9",
         tableName: "deepdivers_leaderboard",
     },
     {
         id: "deliveryofdoom",
         name: "Delivery of Doom",
-        icon: "/gamelogos/placeholder.svg",
+        icon: "/gamelogos/DeliveryOfDoom.png",
         color: "#4A90E2",
         tableName: "deliveryofdoom_leaderboard",
     },
