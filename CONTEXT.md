@@ -34,3 +34,8 @@ Repo: https://github.com/Creator-Splash/Website (main branch)
 - Skins in public/skins/
 - Some members in multiple depts with separate skin files
 - WinterStory, itscrayne, Kaboodle have empty skinFile (placeholder)
+
+## Deploys
+- A push to main deploys the site automatically: GitHub sends a push webhook to creatorsplash.net/deploy, the server resets to origin/main, runs npm install, restarts the container and checks /api/leaderboard/teams.
+- Server env (.env.local, not in git): PROXY_API_URL, EVENT_ID, NEXT_PUBLIC_WS_URL (baked in at build time, must be wss://).
+- Rollback: git revert the bad commit and push to main.
