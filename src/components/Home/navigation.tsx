@@ -14,6 +14,7 @@ export default function Navigation() {
         { href: "/teams", label: "TEAM" },
         { href: "/events", label: "EVENTS" },
         { href: "/shop", label: "SHOP" },
+        { href: "/packs", label: "PACK" },
         { href: "/careers", label: "Careers" },
         { href: "/players", label: "players" },
     ];
